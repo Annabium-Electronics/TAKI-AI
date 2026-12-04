@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lecteur vocal français</title>
+<meta name="description" content="Lecteur vocal français hors ligne : texte et PDF, suivi mot à mot, voix femme et homme.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lecteur FR">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎧 Lecteur vocal français</h1>
+  <div class="row" style="gap:8px">
+    <span id="net" class="badge hide" role="status">Hors ligne</span>
+    <button class="btn hide" id="install">⬇ Installer</button>
+    <button class="btn" id="theme" aria-label="Changer de thème">🌓</button>
+  </div>
+</header>
+<main>
+  <div id="vwarn" class="card hide" style="border-color:#e8590c;line-height:1.7"></div>
+  <section class="card">
+    <div id="edit">
+      <textarea id="ta" placeholder="Collez ou saisissez votre texte ici (longueur illimitée)…"></textarea>
+      <div class="row" style="margin-top:12px">
+        <span class="mut" id="count">0 mot · 0 caractère</span><span class="sp"></span>
+        <label class="btn">📄 Importer un PDF<input type="file" id="pdf" accept=".pdf,application/pdf" hidden></label>
+        <button class="btn" id="clear">🗑 Effacer</button>
+        <button class="btn pri" id="load">▶ Ouvrir dans le lecteur</button>
+      </div>
+    </div>
+    <div id="rd" class="hide">
+      <div class="row" style="margin-bottom:10px">
+        <span class="mut" id="info"></span><span class="sp"></span>
+        <button class="btn" id="focus" title="Masquer les réglages">🎯 Focus</button>
+        <button class="btn" id="back">✏️ Modifier le texte</button>
+      </div>
+      <div id="reader" tabindex="0"></div>
+      <div class="mut" style="margin-top:8px">Touchez n’importe quel mot pour reprendre la lecture à cet endroit.</div>
+    </div>
+  </section>
+  <section class="card set">
+    <div style="grid-column:1/-1">
+      <div class="row" role="group" aria-label="Type de voix">
+        <button class="btn gb" id="gF" aria-pressed="true">👩 Femme / Female<span class="mut" id="gFs"></span></button>
+        <button class="btn gb" id="gM" aria-pressed="false">👨 Homme / Male<span class="mut" id="gMs"></span></button>
+      </div>
+      <div id="vstat" class="mut" style="margin-top:8px;line-height:1.6"></div>
+    </div>
+    <label>Voix précise (avancé)<select id="voice"></select></label>
+    <details style="grid-column:1/-1"><summary style="cursor:pointer;min-height:32px">📖 Dictionnaire de prononciation (noms propres, mots étrangers)</summary>
+      <div class="mut" style="margin:6px 0">Un mot par ligne, au format <code>mot=écriture phonétique</code>. Exemples : <code>Mbappé=Embappé</code>, <code>Wi-Fi=Ouifi</code>, <code>ChatGPT=Tchate G P T</code>. Enregistré sur cet appareil.</div>
+      <textarea id="dict" spellcheck="false" style="min-height:90px;padding:8px;border-radius:10px;font:14px/1.5 ui-monospace,Consolas,monospace"></textarea>
+    </details>
+    <div style="display:flex;align-items:flex-end"><button class="btn" id="vtest">🔊 Tester la voix</button></div>
+    <label><span>Vitesse : <b id="rv">1.0×</b></span><input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"></label>
+    <label><span>Hauteur : <b id="pv">1.0</b></span><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"></label>
+  </section>
+</main>
+<div id="bar">
+  <div>
+    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Progression" disabled>
+    <div class="row mut"><span id="pos">0 %</span><span class="sp"></span><span id="status">Prêt</span></div>
+    <div class="ctl">
+      <button class="btn" id="bSP" title="Phrase précédente">⏮<span class="lbl">Phrase</span></button>
+      <button class="btn" id="bB10" title="Reculer de 10 mots">⏪ 10</button>
+      <button class="btn pri" id="bPlay" style="min-width:64px;font-size:1.2rem">▶</button>
+      <button class="btn" id="bStop" title="Arrêter">⏹</button>
+      <button class="btn" id="bF10" title="Avancer de 10 mots">10 ⏩</button>
+      <button class="btn" id="bSN" title="Phrase suivante"><span class="lbl">Phrase</span>⏭</button>
+    </div>
+  </div>
+</div>
+<div id="spin" class="hide"><div class="ring"></div><div id="spinTx">Lecture du PDF…</div></div>
+<div id="toast" class="hide"></div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
